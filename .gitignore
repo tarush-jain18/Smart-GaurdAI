@@ -1,0 +1,67 @@
+# ==========================
+# Python
+# ==========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# macOS
+.DS_Store
+
+# VS Code / PyCharm
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Generated Reports
+reports/
+exports/
+
+# Dataset (keep folder, ignore contents)
+dataset/*
+!dataset/.gitkeep
+
+# Trained Models
+models/
+*.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.joblib
+*.pkl
+
+# Media
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+
+# Images
+*.png
+*.jpg
+*.jpeg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.cache
+
+# Environment Variables
+.env
+
+# OS Files
+Thumbs.db
