@@ -8,7 +8,7 @@ Every later phase (pose detection, angle calculation, coaching
 feedback) works on top of the video frames we capture right here.
 
 Run this file directly:
-    python src/phase1_camera_setup.py
+    python phase1_camera_setup.py
 Press 'q' in the video window to quit.
 """
 

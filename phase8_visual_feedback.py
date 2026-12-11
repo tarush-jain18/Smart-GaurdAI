@@ -13,7 +13,7 @@ Now supports BOTH a live webcam and an uploaded video file -- you'll
 be asked to choose when you run this file.
 
 Run this file directly:
-    python src/phase8_visual_feedback.py
+    python phase8_visual_feedback.py
 Controls: SPACE = pause/resume | LEFT/RIGHT arrows = seek 5s | Q = quit
 """
 

@@ -12,7 +12,7 @@ frame also feeds utils/session_analytics.py, so an automatic session
 report is generated when the video ends (or you press Q).
 
 Run this file directly:
-    python src/phase6_injury_risk.py
+    python phase6_injury_risk.py
 Controls: SPACE = pause/resume | LEFT/RIGHT arrows = seek 5s | Q = quit
 """
 

@@ -11,15 +11,9 @@ wrists, hips, knees, ankles, etc. We don't train anything ourselves;
 we just feed it frames and read its output.
 
 Run this file directly:
-    python src/phase2_pose_detection.py
+    python phase2_pose_detection.py
 Press 'q' in the video window to quit.
 """
-import mediapipe as mp
-
-print("MediaPipe Version:", mp.__version__)
-print("Pose Module:", mp.solutions.pose)
-
-
 import cv2
 import mediapipe as mp
 

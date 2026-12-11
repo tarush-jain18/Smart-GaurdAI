@@ -6,6 +6,8 @@ The project is built in eight incremental phases, each a runnable script that ad
 
 > Looking for the newer version? See [SmartGaurd-V2](https://github.com/tarush-jain18/SmartGaurd-V2) — LSTM action recognition, cricket bowling and football header analyzers, and a full coaching report.
 
+> **Not a medical device.** Risk scores come from hand-set biomechanical thresholds (see `utils/risk_engine.py`). They have not been validated against injury outcomes and must not be used as a diagnosis. Treat them as coaching prompts.
+
 ## Phases
 
 | # | Script | What it adds |
@@ -30,13 +32,27 @@ Python · OpenCV · MediaPipe Pose · NumPy · Tkinter (file picker) · Bleak (B
 ```bash
 git clone https://github.com/tarush-jain18/Smart-GaurdAI.git
 cd Smart-GaurdAI
-python -m venv venv && source venv/bin/activate
+python3.12 -m venv venv && source venv/bin/activate   # Python 3.9–3.12 (see below)
 pip install -r requirements.txt
 
 python phase6_injury_risk.py      # or any phase
 ```
 
 On some Linux distros the file picker needs `sudo apt-get install python3-tk`; without it you'll be asked to type the path instead.
+
+**Python version:** `mediapipe==0.10.21` is the last release with the `mp.solutions` API this project uses, and it has wheels only for Python 3.9–3.12. On Python 3.13 `pip` cannot install it.
+
+## Running tests
+
+```bash
+pip install -r requirements-dev.txt     # only NumPy + pytest; no camera or MediaPipe needed
+ruff check .
+pytest --cov=utils
+```
+
+The 50 tests cover the pure logic: joint-angle geometry (known angles, invariance, degenerate input), each injury-risk factor and the status buckets, coaching cues, BLE packet parsing (bad sizes, impossible values) and sensor fusion (weights, clamping, fatigue window). GitHub Actions runs them on Python 3.11 and 3.12.
+
+**Missing or bad data:** if two landmarks coincide or a coordinate isn't finite, `calculate_angle` returns `None` and every rule that needs that angle is skipped, so no risk is invented. Malformed or out-of-range wearable packets are rejected and logged.
 
 ## Wearable (Phase 7)
 

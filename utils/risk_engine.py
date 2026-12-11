@@ -148,9 +148,9 @@ def assess_injury_risk(landmarks_px, knee_angles, hip_angles):
         vertical_point = vertical_reference_point(hip_mid)
         torso_angle = calculate_angle(vertical_point, hip_mid, shoulder_mid)
 
-        if torso_angle > FORWARD_LEAN_RISK_ANGLE:
+        if torso_angle is not None and torso_angle > FORWARD_LEAN_RISK_ANGLE:
             raw_score += RISK_WEIGHTS["forward_lean"]
-            factors.append({"message": "Excessive hip flexion detected"})
+            factors.append({"message": "Excessive forward trunk lean detected"})
 
     # --- Unstable lower-body posture (knee alignment) ---
     instability_flagged = False

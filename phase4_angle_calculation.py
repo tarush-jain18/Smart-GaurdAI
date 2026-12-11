@@ -14,7 +14,7 @@ for how input source selection, playback controls, and the session
 report all work.
 
 Run this file directly:
-    python src/phase4_angle_calculation.py
+    python phase4_angle_calculation.py
 Controls: SPACE = pause/resume | LEFT/RIGHT arrows = seek 5s | Q = quit
 """
 

@@ -24,6 +24,8 @@ import math
 import time
 from collections import deque
 
+from .wearable_protocol import validate_reading
+
 # --- Tunable thresholds (calibrate against real recordings) ---
 IMPACT_ACCEL_THRESHOLD = 25.0        # m/s^2 magnitude; above this = sudden impact
 ABNORMAL_ACCEL_THRESHOLD = 15.0      # m/s^2 magnitude; above this (but below
@@ -126,6 +128,11 @@ class SensorFusionEngine:
         wearable_reading : dict with 'accel', 'gyro', 'heart_rate', 'timestamp'
         cv_risk_score : int, 0-100, from utils/risk_engine.py (Phase 6)
         """
+        # Raises MalformedPacketError for incomplete or physically impossible
+        # readings, so a faulty sensor cannot silently skew the index.
+        validate_reading(wearable_reading)
+        cv_risk_score = max(0, min(int(cv_risk_score), 100))
+
         accel = wearable_reading["accel"]
         gyro = wearable_reading["gyro"]
         heart_rate = wearable_reading["heart_rate"]

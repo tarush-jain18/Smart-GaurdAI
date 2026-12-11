@@ -40,7 +40,7 @@ right now, and simply flip the flag once your band is built and
 flashed with matching firmware.
 
 Run this file directly:
-    python src/phase7_wearable_integration.py
+    python phase7_wearable_integration.py
 Controls: SPACE = pause/resume | LEFT/RIGHT arrows = seek 5s | Q = quit
 
 Dependencies: if you turn SIMULATION_MODE off, you'll also need:
@@ -51,7 +51,6 @@ import asyncio
 import json
 import os
 import random
-import struct
 import threading
 import time
 from datetime import datetime
@@ -62,6 +61,7 @@ import mediapipe as mp
 from utils.landmark_utils import BASE_LANDMARKS, extract_landmarks, landmarks_norm_to_px
 from utils.risk_engine import assess_injury_risk
 from utils.sensor_fusion import SensorFusionEngine
+from utils.wearable_protocol import MalformedPacketError, parse_sensor_packet
 from utils.phase_runner import run_phase_pipeline
 from phase4_angle_calculation import compute_angles
 
@@ -103,17 +103,6 @@ class WearableDataStore:
     def get_latest(self):
         with self._lock:
             return self._latest
-
-
-def parse_sensor_packet(raw_bytes):
-    """Unpacks a 28-byte BLE notification, matching the "<6fi" format above."""
-    ax, ay, az, gx, gy, gz, heart_rate = struct.unpack("<6fi", raw_bytes)
-    return {
-        "accel": (ax, ay, az),
-        "gyro": (gx, gy, gz),
-        "heart_rate": heart_rate,
-        "timestamp": time.time(),
-    }
 
 
 def generate_simulated_reading():
@@ -168,8 +157,8 @@ async def ble_listener_async(store):
             try:
                 reading = parse_sensor_packet(raw_bytes)
                 store.update(reading)
-            except struct.error:
-                print("Received a malformed sensor packet -- skipping.")
+            except MalformedPacketError as exc:
+                print(f"Skipping malformed sensor packet: {exc}")
 
         await client.start_notify(SENSOR_CHARACTERISTIC_UUID, handle_notification)
 

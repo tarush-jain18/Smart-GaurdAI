@@ -44,6 +44,10 @@ coaching tools and is accurate enough to drive useful feedback.
 
 import numpy as np
 
+# Segments shorter than this (in the same units as the input coordinates)
+# are treated as degenerate. In pixel coordinates this is well below one pixel.
+MIN_SEGMENT_LENGTH = 1e-6
+
 
 def calculate_angle(point_a, point_b, point_c):
     """
@@ -59,8 +63,9 @@ def calculate_angle(point_a, point_b, point_c):
 
     Returns
     -------
-    float
-        The angle in degrees, always between 0 and 180.
+    float or None
+        The angle in degrees (0-180), or None if either segment has zero
+        length or a coordinate is not finite, i.e. the angle is undefined.
     """
     a = np.array(point_a, dtype=float)
     b = np.array(point_b, dtype=float)
@@ -75,13 +80,16 @@ def calculate_angle(point_a, point_b, point_c):
     # np.dot() computes the dot product: sum(vector_ba[i] * vector_bc[i]).
     # np.linalg.norm() computes a vector's magnitude (length):
     # sqrt(x^2 + y^2).
-    # We add a tiny epsilon (1e-6) to the denominator purely to avoid a
-    # division-by-zero crash in the rare case two landmarks land on
-    # the exact same pixel (e.g. a detection glitch).
-    dot_product = np.dot(vector_ba, vector_bc)
-    magnitude_product = np.linalg.norm(vector_ba) * np.linalg.norm(vector_bc) + 1e-6
+    # If either segment has (near-)zero length -- two landmarks on the same
+    # pixel, a detection glitch, or a missing joint mapped to (0, 0) -- the
+    # angle is undefined. Return None so callers skip it, instead of
+    # inventing a value (dividing by zero + epsilon used to give 90 degrees).
+    norm_ba = np.linalg.norm(vector_ba)
+    norm_bc = np.linalg.norm(vector_bc)
+    if not (np.isfinite(norm_ba) and np.isfinite(norm_bc)) or norm_ba < MIN_SEGMENT_LENGTH or norm_bc < MIN_SEGMENT_LENGTH:
+        return None
 
-    cosine_angle = dot_product / magnitude_product
+    cosine_angle = np.dot(vector_ba, vector_bc) / (norm_ba * norm_bc)
 
     # Floating-point rounding can occasionally push cosine_angle very
     # slightly outside the valid range [-1, 1] (e.g. 1.0000000002),
@@ -91,10 +99,7 @@ def calculate_angle(point_a, point_b, point_c):
 
     # arccos() gives the angle in radians; np.degrees() converts that
     # to the more familiar 0-180 degree scale.
-    angle_radians = np.arccos(cosine_angle)
-    angle_degrees = np.degrees(angle_radians)
-
-    return angle_degrees
+    return float(np.degrees(np.arccos(cosine_angle)))
 
 
 def get_midpoint(point_1, point_2):

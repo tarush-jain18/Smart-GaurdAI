@@ -1,0 +1,6 @@
+# Test-only dependencies. The tested modules (utils/geometry_utils, risk_engine,
+# coaching_engine, sensor_fusion, wearable_protocol) need only NumPy.
+numpy
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.7

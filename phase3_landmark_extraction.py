@@ -5,7 +5,7 @@ Goal: Extract and display the (x, y) coordinates of 8 key joints --
 shoulders, hips, knees, and ankles -- on screen and in the terminal.
 
 Run this file directly:
-    python src/phase3_landmark_extraction.py
+    python phase3_landmark_extraction.py
 Press 'q' in the video window to quit.
 """
 

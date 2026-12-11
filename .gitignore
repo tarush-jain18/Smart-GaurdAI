@@ -65,3 +65,7 @@ models/
 
 # OS Files
 Thumbs.db
+# Test artifacts
+.coverage
+.pytest_cache/
+htmlcov/

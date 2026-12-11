@@ -12,7 +12,7 @@ Now supports BOTH a live webcam and an uploaded video file -- you'll
 be asked to choose when you run this file.
 
 Run this file directly:
-    python src/phase5_coaching_feedback.py
+    python phase5_coaching_feedback.py
 Controls: SPACE = pause/resume | LEFT/RIGHT arrows = seek 5s | Q = quit
           D = toggle a debug overlay showing raw angles (for YOU, the
           developer, while tuning thresholds -- not meant for the athlete)

@@ -69,7 +69,7 @@ def analyze_posture(landmarks_px):
 
         if shoulder and hip and knee:
             hip_angle = calculate_angle(shoulder, hip, knee)
-            if hip_angle > KNEE_LIFT_HIP_ANGLE_THRESHOLD:
+            if hip_angle is not None and hip_angle > KNEE_LIFT_HIP_ANGLE_THRESHOLD:
                 feedback_items.append({
                     "message": "Raise your knee higher.",
                     "joint": f"{side}_KNEE",
@@ -91,7 +91,7 @@ def analyze_posture(landmarks_px):
         # Near 0 degrees = torso is bolt upright (no lean at all).
         torso_angle = calculate_angle(vertical_point, hip_mid, shoulder_mid)
 
-        if torso_angle < TORSO_UPRIGHT_THRESHOLD:
+        if torso_angle is not None and torso_angle < TORSO_UPRIGHT_THRESHOLD:
             feedback_items.append({
                 "message": "Lean slightly forward.",
                 "joint": None,  # whole-torso cue, not one specific joint
@@ -106,7 +106,7 @@ def analyze_posture(landmarks_px):
 
         if shoulder and elbow and wrist:
             elbow_angle = calculate_angle(shoulder, elbow, wrist)
-            if elbow_angle > ARM_DRIVE_ANGLE_THRESHOLD:
+            if elbow_angle is not None and elbow_angle > ARM_DRIVE_ANGLE_THRESHOLD:
                 feedback_items.append({
                     "message": "Increase arm drive.",
                     "joint": f"{side}_ELBOW",
