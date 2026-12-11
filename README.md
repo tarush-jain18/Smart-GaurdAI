@@ -66,9 +66,10 @@ On some Linux distros the file picker needs `sudo apt-get install python3-tk`; w
 └── data/phase7_sensor_log.jsonl
 ```
 
-## Author
+## Authors
 
-Built by [Tarush Jain](https://github.com/tarush-jain18).
+- [Tarush Jain](https://github.com/tarush-jain18)
+- [Tanishka Singh](https://github.com/Tanscode24)
 
 ## License
 
