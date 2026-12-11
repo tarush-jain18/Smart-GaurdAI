@@ -1,0 +1,7 @@
+# SmartGuard AI
+opencv-python
+mediapipe==0.10.21
+numpy
+
+# Only needed when SIMULATION_MODE = False in phase7_wearable_integration.py
+bleak
